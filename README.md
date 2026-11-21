@@ -1,5 +1,7 @@
 # TechFlow Tasks
 
+[![CI](https://github.com/jlucasss111-dev/tech-flow-task/actions/workflows/ci.yml/badge.svg)](https://github.com/jlucasss111-dev/tech-flow-task/actions/workflows/ci.yml)
+
 Sistema web de gerenciamento de tarefas desenvolvido pela **TechFlow Solutions** (empresa fictícia) para uma startup de logística. Projeto acadêmico da disciplina de Engenharia de Software.
 
 ## Objetivo
@@ -73,3 +75,13 @@ uvicorn app.main:app --app-dir src --reload
 
 - Interface web: http://127.0.0.1:8000
 - Documentação da API: http://127.0.0.1:8000/docs
+
+## Testes e qualidade de código
+
+```bash
+pytest             # testes automatizados
+ruff check .       # lint
+ruff format .      # formatação
+```
+
+O pipeline em `.github/workflows/ci.yml` roda automaticamente a cada push e pull request na branch `main`, executando lint, verificação de formatação e testes em Python 3.11 e 3.12. Um PR só deve ser integrado com o pipeline verde.
