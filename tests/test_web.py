@@ -58,6 +58,7 @@ def test_editar_tarefa_pelo_formulario(client: TestClient, tarefa_criada: dict):
             "descricao": "Nova",
             "responsavel": "Bia",
             "status": "em_progresso",
+            "prioridade": "alta",
         },
         follow_redirects=False,
     )

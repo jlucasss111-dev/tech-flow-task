@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 from app import crud, web
 from app.database import Base, engine, get_db
 from app.dependencies import obter_tarefa_ou_404
-from app.models import StatusTarefa, Tarefa
+from app.models import Prioridade, StatusTarefa, Tarefa
 from app.schemas import Erro, TarefaAtualizar, TarefaCriar, TarefaLer
 
 
@@ -26,7 +26,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(
     title="TechFlow Tasks",
     description="API de gerenciamento de tarefas ágeis",
-    version="1.0.0",
+    version="1.1.0",
     lifespan=lifespan,
 )
 
@@ -53,9 +53,10 @@ def api_criar_tarefa(dados: TarefaCriar, db: Session = Depends(get_db)) -> Taref
 @app.get("/api/tarefas", response_model=list[TarefaLer], tags=["tarefas"])
 def api_listar_tarefas(
     filtro_status: StatusTarefa | None = Query(None, alias="status"),
+    filtro_prioridade: Prioridade | None = Query(None, alias="prioridade"),
     db: Session = Depends(get_db),
 ) -> list[Tarefa]:
-    return crud.listar_tarefas(db, status=filtro_status)
+    return crud.listar_tarefas(db, status=filtro_status, prioridade=filtro_prioridade)
 
 
 @app.get(

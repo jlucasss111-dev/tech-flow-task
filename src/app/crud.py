@@ -4,10 +4,10 @@ As funções recebem a sessão como parâmetro para ficarem desacopladas
 do FastAPI e poderem ser testadas isoladamente.
 """
 
-from sqlalchemy import select
+from sqlalchemy import case, select
 from sqlalchemy.orm import Session
 
-from app.models import StatusTarefa, Tarefa
+from app.models import Prioridade, StatusTarefa, Tarefa
 from app.schemas import TarefaAtualizar, TarefaCriar
 
 
@@ -19,11 +19,22 @@ def criar_tarefa(db: Session, dados: TarefaCriar) -> Tarefa:
     return tarefa
 
 
-def listar_tarefas(db: Session, status: StatusTarefa | None = None) -> list[Tarefa]:
+# Converte a prioridade em número para ordenar no banco (crítica primeiro)
+ORDEM_PRIORIDADE = case({p: p.peso for p in Prioridade}, value=Tarefa.prioridade)
+
+
+def listar_tarefas(
+    db: Session,
+    status: StatusTarefa | None = None,
+    prioridade: Prioridade | None = None,
+) -> list[Tarefa]:
+    """Lista tarefas da mais urgente para a menos urgente; empates pela mais recente."""
     consulta = select(Tarefa)
     if status is not None:
         consulta = consulta.where(Tarefa.status == status)
-    consulta = consulta.order_by(Tarefa.criado_em.desc(), Tarefa.id.desc())
+    if prioridade is not None:
+        consulta = consulta.where(Tarefa.prioridade == prioridade)
+    consulta = consulta.order_by(ORDEM_PRIORIDADE.desc(), Tarefa.criado_em.desc(), Tarefa.id.desc())
     return list(db.scalars(consulta))
 
 

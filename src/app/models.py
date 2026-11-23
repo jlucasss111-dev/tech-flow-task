@@ -29,6 +29,29 @@ class StatusTarefa(enum.StrEnum):
         }[self]
 
 
+class Prioridade(enum.StrEnum):
+    """Nível de prioridade da tarefa (adicionado na mudança de escopo v1.1)."""
+
+    BAIXA = "baixa"
+    MEDIA = "media"
+    ALTA = "alta"
+    CRITICA = "critica"
+
+    @property
+    def rotulo(self) -> str:
+        return {
+            Prioridade.BAIXA: "Baixa",
+            Prioridade.MEDIA: "Média",
+            Prioridade.ALTA: "Alta",
+            Prioridade.CRITICA: "Crítica",
+        }[self]
+
+    @property
+    def peso(self) -> int:
+        """Usado para ordenar: quanto maior, mais urgente."""
+        return list(Prioridade).index(self)
+
+
 class Tarefa(Base):
     __tablename__ = "tarefas"
 
@@ -45,6 +68,15 @@ class Tarefa(Base):
             values_callable=lambda e: [m.value for m in e],
         ),
         default=StatusTarefa.A_FAZER,
+    )
+    prioridade: Mapped[Prioridade] = mapped_column(
+        Enum(
+            Prioridade,
+            native_enum=False,
+            length=20,
+            values_callable=lambda e: [m.value for m in e],
+        ),
+        default=Prioridade.MEDIA,
     )
     criado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=agora_utc)
     atualizado_em: Mapped[datetime] = mapped_column(

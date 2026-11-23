@@ -15,6 +15,13 @@
     <label>Descrição
       <textarea name="descricao" rows="4" maxlength="1000">{{ tarefa.descricao or '' }}</textarea>
     </label>
+    <label>Prioridade
+      <select name="prioridade">
+        {% for p in prioridades %}
+        <option value="{{ p.value }}" {% if p == tarefa.prioridade %}selected{% endif %}>{{ p.rotulo }}</option>
+        {% endfor %}
+      </select>
+    </label>
     <label>Status
       <select name="status">
         {% for s in status_lista %}

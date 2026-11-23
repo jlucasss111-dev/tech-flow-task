@@ -9,6 +9,11 @@
   --a-fazer: #8590a2;
   --em-progresso: #e2b203;
   --concluido: #22a06b;
+  /* Prioridades (mudança de escopo v1.1) */
+  --p-baixa: #8590a2;
+  --p-media: #1d7afc;
+  --p-alta: #e56910;
+  --p-critica: #c9372c;
 }
 
 * { box-sizing: border-box; }
@@ -112,3 +117,36 @@ button, .botao {
   margin-bottom: 1rem;
 }
 .alerta ul { margin: 0.35rem 0 0; padding-left: 1.2rem; }
+
+/* ---- Prioridade (mudança de escopo v1.1) ---- */
+.filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-bottom: 1rem; }
+.filtros span { color: var(--texto-suave); font-size: 0.9rem; margin-right: 0.25rem; }
+.chip {
+  font-size: 0.82rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  background: var(--superficie);
+  color: var(--texto);
+  text-decoration: none;
+}
+.chip.ativo { background: var(--texto); color: #fff; border-color: var(--texto); }
+
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  margin-bottom: 0.35rem;
+  color: #fff;
+}
+.badge-baixa { background: var(--p-baixa); }
+.badge-media { background: var(--p-media); }
+.badge-alta { background: var(--p-alta); }
+.badge-critica { background: var(--p-critica); }
+
+.card-critica { border-left: 4px solid var(--p-critica); }
+.card-alta { border-left: 4px solid var(--p-alta); }

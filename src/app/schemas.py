@@ -5,7 +5,7 @@ from typing import Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
-from app.models import StatusTarefa
+from app.models import Prioridade, StatusTarefa
 
 # strip_whitespace remove espaços nas pontas antes de validar o tamanho,
 # então um título "   " é rejeitado como vazio
@@ -22,6 +22,7 @@ class TarefaBase(BaseModel):
 
 class TarefaCriar(TarefaBase):
     status: StatusTarefa = StatusTarefa.A_FAZER
+    prioridade: Prioridade = Prioridade.MEDIA
 
 
 class TarefaAtualizar(BaseModel):
@@ -31,11 +32,12 @@ class TarefaAtualizar(BaseModel):
     descricao: Descricao | None = None
     responsavel: Responsavel | None = None
     status: StatusTarefa | None = None
+    prioridade: Prioridade | None = None
 
     @model_validator(mode="after")
     def campos_obrigatorios_nao_nulos(self) -> Self:
         # Omitir o campo é permitido; enviar null explicitamente não
-        for campo in ("titulo", "status"):
+        for campo in ("titulo", "status", "prioridade"):
             if campo in self.model_fields_set and getattr(self, campo) is None:
                 raise ValueError(f"O campo '{campo}' não pode ser nulo")
         return self
@@ -46,6 +48,7 @@ class TarefaLer(TarefaBase):
 
     id: int
     status: StatusTarefa
+    prioridade: Prioridade
     criado_em: datetime
     atualizado_em: datetime
 

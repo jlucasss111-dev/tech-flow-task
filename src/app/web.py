@@ -6,7 +6,7 @@ redirect 303, evitando reenvio do formulário ao atualizar a página.
 
 from pathlib import Path
 
-from fastapi import APIRouter, Depends, Form, Request, status
+from fastapi import APIRouter, Depends, Form, Query, Request, status
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from pydantic import ValidationError
@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 from app import crud
 from app.database import get_db
 from app.dependencies import obter_tarefa_ou_404
-from app.models import StatusTarefa, Tarefa
+from app.models import Prioridade, StatusTarefa, Tarefa
 from app.schemas import TarefaAtualizar, TarefaCriar
 
 templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
@@ -37,14 +37,24 @@ def redirecionar_para_quadro() -> RedirectResponse:
 
 
 def renderizar_quadro(
-    request: Request, db: Session, erros: list[str] | None = None, codigo: int = 200
+    request: Request,
+    db: Session,
+    filtro_prioridade: Prioridade | None = None,
+    erros: list[str] | None = None,
+    codigo: int = 200,
 ) -> HTMLResponse:
-    tarefas = crud.listar_tarefas(db)
+    tarefas = crud.listar_tarefas(db, prioridade=filtro_prioridade)
     colunas = {s: [t for t in tarefas if t.status == s] for s in StatusTarefa}
     return templates.TemplateResponse(
         request,
         "index.html",
-        {"colunas": colunas, "status_lista": list(StatusTarefa), "erros": erros or []},
+        {
+            "colunas": colunas,
+            "status_lista": list(StatusTarefa),
+            "prioridades": list(Prioridade),
+            "filtro_prioridade": filtro_prioridade,
+            "erros": erros or [],
+        },
         status_code=codigo,
     )
 
@@ -55,14 +65,23 @@ def renderizar_edicao(
     return templates.TemplateResponse(
         request,
         "editar.html",
-        {"tarefa": tarefa, "status_lista": list(StatusTarefa), "erros": erros or []},
+        {
+            "tarefa": tarefa,
+            "status_lista": list(StatusTarefa),
+            "prioridades": list(Prioridade),
+            "erros": erros or [],
+        },
         status_code=codigo,
     )
 
 
 @router.get("/", response_class=HTMLResponse)
-def quadro(request: Request, db: Session = Depends(get_db)) -> HTMLResponse:
-    return renderizar_quadro(request, db)
+def quadro(
+    request: Request,
+    filtro_prioridade: Prioridade | None = Query(None, alias="prioridade"),
+    db: Session = Depends(get_db),
+) -> HTMLResponse:
+    return renderizar_quadro(request, db, filtro_prioridade)
 
 
 @router.post("/tarefas", response_class=HTMLResponse, response_model=None)
@@ -71,6 +90,7 @@ def criar(
     titulo: str = Form(...),
     descricao: str = Form(""),
     responsavel: str = Form(""),
+    prioridade: Prioridade = Form(Prioridade.MEDIA),
     db: Session = Depends(get_db),
 ) -> HTMLResponse | RedirectResponse:
     try:
@@ -78,9 +98,10 @@ def criar(
             titulo=titulo,
             descricao=campo_opcional(descricao),
             responsavel=campo_opcional(responsavel),
+            prioridade=prioridade,
         )
     except ValidationError as erro:
-        return renderizar_quadro(request, db, mensagens_de_erro(erro), codigo=422)
+        return renderizar_quadro(request, db, erros=mensagens_de_erro(erro), codigo=422)
     crud.criar_tarefa(db, dados)
     return redirecionar_para_quadro()
 
@@ -109,6 +130,7 @@ def editar(
     descricao: str = Form(""),
     responsavel: str = Form(""),
     novo_status: StatusTarefa = Form(..., alias="status"),
+    prioridade: Prioridade = Form(...),
     tarefa: Tarefa = Depends(obter_tarefa_ou_404),
     db: Session = Depends(get_db),
 ) -> HTMLResponse | RedirectResponse:
@@ -118,6 +140,7 @@ def editar(
             descricao=campo_opcional(descricao),
             responsavel=campo_opcional(responsavel),
             status=novo_status,
+            prioridade=prioridade,
         )
     except ValidationError as erro:
         return renderizar_edicao(request, tarefa, mensagens_de_erro(erro), codigo=422)

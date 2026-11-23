@@ -7,9 +7,23 @@
     <input name="titulo" placeholder="Título (mín. 3 caracteres)" required minlength="3" maxlength="120">
     <input name="responsavel" placeholder="Responsável" maxlength="80">
     <input name="descricao" placeholder="Descrição" maxlength="1000">
+    <select name="prioridade" aria-label="Prioridade">
+      {% for p in prioridades %}
+      <option value="{{ p.value }}" {% if p.value == "media" %}selected{% endif %}>{{ p.rotulo }}</option>
+      {% endfor %}
+    </select>
     <button type="submit">Adicionar</button>
   </form>
 </section>
+
+<nav class="filtros" aria-label="Filtrar por prioridade">
+  <span>Prioridade:</span>
+  <a href="/" class="chip {% if not filtro_prioridade %}ativo{% endif %}">Todas</a>
+  {% for p in prioridades | reverse %}
+  <a href="/?prioridade={{ p.value }}"
+     class="chip chip-{{ p.value }} {% if filtro_prioridade == p %}ativo{% endif %}">{{ p.rotulo }}</a>
+  {% endfor %}
+</nav>
 
 <section class="quadro">
   {% for status, tarefas in colunas.items() %}
@@ -17,7 +31,8 @@
     <h3>{{ status.rotulo }} <span class="contador">{{ tarefas | length }}</span></h3>
 
     {% for tarefa in tarefas %}
-    <article class="card">
+    <article class="card card-{{ tarefa.prioridade.value }}">
+      <span class="badge badge-{{ tarefa.prioridade.value }}">{{ tarefa.prioridade.rotulo }}</span>
       <h4>{{ tarefa.titulo }}</h4>
       {% if tarefa.descricao %}<p>{{ tarefa.descricao }}</p>{% endif %}
       {% if tarefa.responsavel %}<p class="responsavel">👤 {{ tarefa.responsavel }}</p>{% endif %}
