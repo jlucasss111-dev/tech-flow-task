@@ -64,6 +64,12 @@ Adotamos um modelo **híbrido (Scrumban)**:
 
 > **Observação técnica:** como o projeto cria as tabelas com `create_all` (sem migrações), um banco `tarefas.db` criado antes da v1.1 não recebe a nova coluna automaticamente. Em desenvolvimento, basta apagar o arquivo; em produção, a mudança seria aplicada com uma migração (ex.: Alembic).
 
+## Modelagem
+
+Diagramas UML de Casos de Uso e de Classes, com a descrição de atores, casos de uso e decisões de design, em [`docs/modelagem.md`](docs/modelagem.md).
+
+![Diagrama de Casos de Uso](docs/uml/diagrama-casos-de-uso.png)
+
 ## Tecnologias
 
 | Camada | Tecnologia |
@@ -80,7 +86,7 @@ Adotamos um modelo **híbrido (Scrumban)**:
 
 ```
 ├── .github/workflows/   # pipeline de CI
-├── docs/                # diagramas UML e documentação
+├── docs/                # modelagem UML e documentação (ver docs/modelagem.md)
 ├── src/app/             # código-fonte da aplicação
 └── tests/               # testes automatizados
 ```

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720" font-family="Arial, Helvetica, sans-serif">
+<defs>
+<marker id="aberta" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#222" stroke-width="1.4"/></marker>
+<marker id="heranca" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M1,1 L15,8 L1,15 Z" fill="#fff" stroke="#222" stroke-width="1.4"/></marker>
+<style>.tr{stroke:#222;stroke-width:1.5;fill:none}ellipse.tr{fill:inherit}text{fill:#111}</style>
+</defs>
+<rect width="1120" height="720" fill="#fff"/>
+<text x="560.0" y="30" text-anchor="middle" font-size="18" font-weight="bold">TechFlow Tasks — Diagrama de Casos de Uso (v1.1)</text>
+<rect x="300" y="55" width="620" height="590" fill="#f7f9fc" stroke="#222" stroke-width="1.5" rx="4"/>
+<text x="315" y="78" font-size="14" font-weight="bold">Sistema TechFlow Tasks</text>
+<ellipse cx="450" cy="110" rx="112" ry="30" style="fill:#ffffff;stroke:#222;stroke-width:1.5"/>
+<text x="450" y="115" text-anchor="middle" font-size="13.5">Visualizar quadro Kanban</text>
+<ellipse cx="450" cy="195" rx="112" ry="30" style="fill:#ffffff;stroke:#222;stroke-width:1.5"/>
+<text x="450" y="200" text-anchor="middle" font-size="13.5">Cadastrar tarefa</text>
+<ellipse cx="450" cy="280" rx="112" ry="30" style="fill:#ffffff;stroke:#222;stroke-width:1.5"/>
+<text x="450" y="285" text-anchor="middle" font-size="13.5">Editar tarefa</text>
+<ellipse cx="450" cy="365" rx="112" ry="30" style="fill:#ffffff;stroke:#222;stroke-width:1.5"/>
+<text x="450" y="370" text-anchor="middle" font-size="13.5">Mover tarefa entre colunas</text>
+<ellipse cx="450" cy="500" rx="112" ry="30" style="fill:#ffffff;stroke:#222;stroke-width:1.5"/>
+<text x="450" y="505" text-anchor="middle" font-size="13.5">Excluir tarefa</text>
+<ellipse cx="450" cy="590" rx="112" ry="30" style="fill:#fdebd3;stroke:#222;stroke-width:1.5"/>
+<text x="450" y="595" text-anchor="middle" font-size="13.5">Definir prioridade (v1.1)</text>
+<ellipse cx="760" cy="110" rx="112" ry="30" style="fill:#fdebd3;stroke:#222;stroke-width:1.5"/>
+<text x="760" y="115" text-anchor="middle" font-size="13.5">Filtrar por prioridade (v1.1)</text>
+<ellipse cx="760" cy="240" rx="112" ry="30" style="fill:#ffffff;stroke:#222;stroke-width:1.5"/>
+<text x="760" y="245" text-anchor="middle" font-size="13.5">Validar dados da tarefa</text>
+<ellipse cx="760" cy="500" rx="112" ry="30" style="fill:#ffffff;stroke:#222;stroke-width:1.5"/>
+<text x="760" y="505" text-anchor="middle" font-size="13.5">Gerenciar tarefas via API REST</text>
+<circle cx="110" cy="183" r="13" class="tr"/>
+<line x1="110" y1="196" x2="110" y2="233" class="tr"/>
+<line x1="88" y1="209" x2="132" y2="209" class="tr"/>
+<line x1="110" y1="233" x2="93" y2="263" class="tr"/>
+<line x1="110" y1="233" x2="127" y2="263" class="tr"/>
+<text x="110" y="285" text-anchor="middle" font-weight="bold" font-size="14">Membro da Equipe</text>
+<circle cx="110" cy="503" r="13" class="tr"/>
+<line x1="110" y1="516" x2="110" y2="553" class="tr"/>
+<line x1="88" y1="529" x2="132" y2="529" class="tr"/>
+<line x1="110" y1="553" x2="93" y2="583" class="tr"/>
+<line x1="110" y1="553" x2="127" y2="583" class="tr"/>
+<text x="110" y="605" text-anchor="middle" font-weight="bold" font-size="14">Gestor do Projeto</text>
+<circle cx="1030" cy="458" r="13" class="tr"/>
+<line x1="1030" y1="471" x2="1030" y2="508" class="tr"/>
+<line x1="1008" y1="484" x2="1052" y2="484" class="tr"/>
+<line x1="1030" y1="508" x2="1013" y2="538" class="tr"/>
+<line x1="1030" y1="508" x2="1047" y2="538" class="tr"/>
+<text x="1030" y="560" text-anchor="middle" font-weight="bold" font-size="14">Sistema Integrado</text>
+<text x="1030" y="577" text-anchor="middle" font-weight="normal" font-size="14">(cliente da API)</text>
+<line x1="138" y1="213" x2="379.4" y2="133.3" class="tr"/>
+<line x1="138" y1="213" x2="340.5" y2="201.3" class="tr"/>
+<line x1="138" y1="213" x2="362.6" y2="261.2" class="tr"/>
+<line x1="138" y1="213" x2="396.0" y2="338.7" class="tr"/>
+<line x1="138" y1="533" x2="345.8" y2="511.0" class="tr"/>
+<line x1="138" y1="533" x2="357.5" y2="573.1" class="tr"/>
+<line x1="1002" y1="488" x2="870.1" y2="494.5" class="tr"/>
+<line x1="110" y1="487" x2="110" y2="307" class="tr" marker-end="url(#heranca)"/>
+<line x1="548.5" y1="209.3" x2="661.5" y2="225.7" class="tr" stroke-dasharray="7 5" marker-end="url(#aberta)"/>
+<text x="605.0" y="209.5" text-anchor="middle" font-size="12" font-style="italic" fill="#333">«include»</text>
+<line x1="550.9" y1="267.0" x2="659.1" y2="253.0" class="tr" stroke-dasharray="7 5" marker-end="url(#aberta)"/>
+<text x="605.0" y="278.0" text-anchor="middle" font-size="12" font-style="italic" fill="#333">«include»</text>
+<line x1="760.0" y1="470.0" x2="760.0" y2="270.0" class="tr" stroke-dasharray="7 5" marker-end="url(#aberta)"/>
+<text x="802.0" y="370.0" text-anchor="middle" font-size="12" font-style="italic" fill="#333">«include»</text>
+<line x1="648.0" y1="110.0" x2="562.0" y2="110.0" class="tr" stroke-dasharray="7 5" marker-end="url(#aberta)"/>
+<text x="605.0" y="102.0" text-anchor="middle" font-size="12" font-style="italic" fill="#333">«extend»</text>
+<rect x="300" y="660" width="620" height="52" fill="#fff" stroke="#bbb" rx="4"/>
+<ellipse cx="335" cy="676" rx="22" ry="10" style="fill:#fdebd3;stroke:#222;stroke-width:1.2"/>
+<text x="366" y="681" font-size="12.5">Caso de uso adicionado na mudança de escopo (v1.1)</text>
+<text x="366" y="703" font-size="12.5">Seta com triângulo vazado: Gestor herda os casos de uso do Membro</text>
+</svg>

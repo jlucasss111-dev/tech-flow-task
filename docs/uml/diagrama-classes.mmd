@@ -1,0 +1,113 @@
+---
+title: TechFlow Tasks - Diagrama de Classes (v1.1)
+---
+classDiagram
+    direction TB
+
+    namespace Persistencia {
+        class Base {
+            <<abstract>>
+            +metadata MetaData
+        }
+        class Tarefa {
+            <<entity>>
+            +id int
+            +titulo str
+            +descricao str | None
+            +responsavel str | None
+            +status StatusTarefa
+            +prioridade Prioridade
+            +criado_em datetime
+            +atualizado_em datetime
+        }
+        class StatusTarefa {
+            <<enumeration>>
+            A_FAZER
+            EM_PROGRESSO
+            CONCLUIDO
+            +rotulo() str
+        }
+        class Prioridade {
+            <<enumeration>>
+            BAIXA
+            MEDIA
+            ALTA
+            CRITICA
+            +rotulo() str
+            +peso() int
+        }
+    }
+
+    namespace Validacao {
+        class TarefaBase {
+            <<schema>>
+            +titulo str
+            +descricao str | None
+            +responsavel str | None
+        }
+        class TarefaCriar {
+            <<schema>>
+            +status StatusTarefa = A_FAZER
+            +prioridade Prioridade = MEDIA
+        }
+        class TarefaAtualizar {
+            <<schema>>
+            +titulo str | None
+            +descricao str | None
+            +responsavel str | None
+            +status StatusTarefa | None
+            +prioridade Prioridade | None
+            +campos_obrigatorios_nao_nulos() Self
+        }
+        class TarefaLer {
+            <<schema>>
+            +id int
+            +status StatusTarefa
+            +prioridade Prioridade
+            +criado_em datetime
+            +atualizado_em datetime
+        }
+    }
+
+    namespace Aplicacao {
+        class CrudTarefas {
+            <<module crud>>
+            +criar_tarefa(db, dados TarefaCriar) Tarefa
+            +listar_tarefas(db, status, prioridade) list~Tarefa~
+            +obter_tarefa(db, tarefa_id int) Tarefa | None
+            +atualizar_tarefa(db, tarefa Tarefa, dados TarefaAtualizar) Tarefa
+            +excluir_tarefa(db, tarefa Tarefa) None
+        }
+        class RotasAPI {
+            <<controller api>>
+            +api_criar_tarefa(dados TarefaCriar) TarefaLer
+            +api_listar_tarefas(status, prioridade) list~TarefaLer~
+            +api_obter_tarefa(tarefa_id int) TarefaLer
+            +api_atualizar_tarefa(tarefa_id int, dados TarefaAtualizar) TarefaLer
+            +api_excluir_tarefa(tarefa_id int) None
+        }
+        class RotasWeb {
+            <<controller web>>
+            +quadro(prioridade) HTML
+            +criar(titulo, descricao, responsavel, prioridade) Redirect
+            +mover(tarefa_id int, novo_status) Redirect
+            +formulario_edicao(tarefa_id int) HTML
+            +editar(tarefa_id int, ...) Redirect
+            +excluir(tarefa_id int) Redirect
+        }
+    }
+
+    Base <|-- Tarefa
+    Tarefa "*" --> "1" StatusTarefa : status
+    Tarefa "*" --> "1" Prioridade : prioridade
+
+    TarefaBase <|-- TarefaCriar
+    TarefaBase <|-- TarefaLer
+
+    RotasAPI ..> CrudTarefas : usa
+    RotasWeb ..> CrudTarefas : usa
+    RotasAPI ..> TarefaLer : responde
+    RotasWeb ..> TarefaCriar : valida formulário
+    CrudTarefas ..> Tarefa : persiste
+    CrudTarefas ..> TarefaCriar : recebe
+    CrudTarefas ..> TarefaAtualizar : recebe
